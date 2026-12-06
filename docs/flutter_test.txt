@@ -1,0 +1,36 @@
+﻿# flutter test --reporter expanded — 06.12.2026 12:08
+test/state/app_state_test.dart
+test/state/app_state_test.dart: Моделі Product: JSON туди й назад зберігає дані
+test/state/app_state_test.dart: Моделі Product: від'ємна ціна — FormatException
+test/state/app_state_test.dart: Моделі User: ініціали, валідація, copyWith
+test/state/app_state_test.dart: AppState loadProducts: isLoading під час запиту, потім дані й користувач
+test/state/app_state_test.dart: AppState loadProducts: помилка API → error, без падіння
+test/state/app_state_test.dart: AppState toggleFavorite: immutable — стара колекція не змінюється
+test/state/app_state_test.dart: AppState addToCart: успіх, ліміт складу, немає в наявності
+test/state/app_state_test.dart: AppState addToCart: ліміт кошика
+test/state/app_state_test.dart: AppState removeFromCart і clearCart
+test/state/app_state_test.dart: AppState updateProfile: валідація і успіх
+test/state/app_state_test.dart: AppState updateProfile без користувача
+test/state/app_state_test.dart: AppState toggleTheme перемикає ValueNotifier теми
+test/widgets/custom_button_test.dart: CustomButton Widget Tests should render text correctly
+test/widgets/widgets_test.dart: ProfileWidget compact: ім'я, email, ініціали
+test/widgets/widgets_test.dart: ProfileWidget compact: ім'я, email, ініціали
+test/widgets/widgets_test.dart: ProfileWidget compact: ім'я, email, ініціали
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: каталог → кошик → обране → профіль → редагування
+test/widget_test.dart: помилка сервера → повідомлення і «Повторити»
+00:04 +33: All tests passed!
