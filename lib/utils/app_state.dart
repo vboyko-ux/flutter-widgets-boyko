@@ -13,9 +13,10 @@ import 'mock_api.dart';
 /// * методи, що можуть не спрацювати, повертають текст помилки
 ///   (validation) замість того, щоб кидати виняток у UI.
 class AppState extends ChangeNotifier {
-  AppState({ShopApi api = const MockShopApi(), this.maxCartItems = 10}) : _api = api;
+  AppState({this.api = const MockShopApi(), this.maxCartItems = 10});
 
-  final ShopApi _api;
+  /// Джерело даних (mock або справжній бекенд з тим самим контрактом).
+  final ShopApi api;
   final int maxCartItems;
 
   List<Product> _products = const [];
@@ -24,7 +25,9 @@ class AppState extends ChangeNotifier {
   User? _currentUser;
   bool _isLoading = false;
   String? _error;
-  ThemeMode _themeMode = ThemeMode.light;
+  /// Тема винесена в окремий ValueNotifier: MaterialApp слухає лише її,
+  /// а не кожну зміну кошика (оптимізація перебудов).
+  final ValueNotifier<ThemeMode> themeModeListenable = ValueNotifier(ThemeMode.light);
 
   // ---------- getters ----------
   List<Product> get products => _products;
@@ -32,7 +35,7 @@ class AppState extends ChangeNotifier {
   User? get currentUser => _currentUser;
   bool get isLoading => _isLoading;
   String? get error => _error;
-  ThemeMode get themeMode => _themeMode;
+  ThemeMode get themeMode => themeModeListenable.value;
   Map<String, int> get cart => _cart;
 
   int get cartItemsCount => _cart.values.fold(0, (a, b) => a + b);
@@ -51,9 +54,9 @@ class AppState extends ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      final results = await Future.wait([_api.fetchProducts(), _api.fetchCurrentUser()]);
-      _products = List.unmodifiable(results[0] as List<Product>);
-      _currentUser ??= results[1] as User;
+      // Профіль вантажимо незалежно: збій каталогу не ламає шапку з профілем.
+      _currentUser ??= await api.fetchCurrentUser();
+      _products = List.unmodifiable(await api.fetchProducts());
     } catch (e) {
       _error = 'Не вдалося завантажити каталог: ${e.toString().replaceFirst('Exception: ', '')}';
     } finally {
@@ -117,7 +120,13 @@ class AppState extends ChangeNotifier {
   }
 
   void toggleTheme() {
-    _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    themeModeListenable.value = themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    themeModeListenable.dispose();
+    super.dispose();
   }
 }
