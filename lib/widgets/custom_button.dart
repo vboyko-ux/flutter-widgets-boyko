@@ -96,6 +96,9 @@ class CustomButton extends StatelessWidget {
     );
 
     return Semantics(
+      // container: окремий вузол доступності, інакше кнопка «зливається»
+      // з батьківською карткою і screen reader її не бачить.
+      container: true,
       button: true,
       enabled: _enabled,
       label: isLoading ? '$text, триває завантаження' : text,
