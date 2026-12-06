@@ -8,7 +8,9 @@ import 'utils/mock_api.dart';
 import 'utils/themes.dart';
 
 void main() {
-  runApp(MobileWidgetsApp(state: AppState(api: const MockShopApi())..loadProducts()));
+  // Для демонстрації скелетона на web: ?latency=5000 — «повільна мережа».
+  final latency = int.tryParse(Uri.base.queryParameters['latency'] ?? '') ?? 1600;
+  runApp(MobileWidgetsApp(state: AppState(api: MockShopApi(latency: Duration(milliseconds: latency)))..loadProducts()));
 }
 
 /// Корінь застосунку: стан → [AppScope] → [MaterialApp].
