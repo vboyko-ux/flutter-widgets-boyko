@@ -148,8 +148,7 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
               Text(p.description, style: text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
               const SizedBox(height: Insets.xs),
               Row(children: [
-                Text(p.priceLabel, style: text.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
-                const Spacer(),
+                Expanded(child: Text(p.priceLabel, overflow: TextOverflow.ellipsis, style: text.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary))),
                 const Icon(Icons.star_rounded, size: 18, color: Color(0xFFFFB300)),
                 Text(p.rating.toStringAsFixed(1), style: text.bodySmall),
               ]),
